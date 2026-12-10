@@ -42,7 +42,7 @@ Host tested: macOS, Python 3.14.7. Target format: QNX SDP 8.0 `mkifs` bootable-i
 
 ## Remaining submission fields
 
-- Public repository URL: pending account selection and publication.
+- Public repository URL: https://github.com/Loopy-Na/qnx-bootcheck
 - Public YouTube demonstration URL: pending recording and upload.
 - Entrant profile and registration: pending authenticated Devpost session.
 - AI-assisted submission eligibility: no explicit AI-use clause was located; disclose assistance and obtain organizer clarification if required.
