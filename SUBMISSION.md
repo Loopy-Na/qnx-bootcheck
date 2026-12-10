@@ -1,6 +1,6 @@
-# Draft submission: QNX BootCheck
+# Hackathon submission: QNX BootCheck
 
-**Status:** Source and demonstration are public. Devpost hackathon registration and all submission form sections are complete (4/5 steps). The final submit action is pending; no submitted entry or award is claimed.
+**Status:** Submitted to the QNX Global Hackathon on December 10, 2026. Devpost displayed "Project submitted!" and listed QNX Global Hackathon under "Submitted to". Judging and any award are separate from submission receipt.
 
 **Category:** Developer Tooling & Host Tools
 
@@ -44,13 +44,13 @@ bash integration/verify.sh
 
 Hosts tested: macOS/Python 3.14.7 and Ubuntu 24.04/Python 3.12.3. Target: QNX OS 8.0.0 x86_64 in QEMU 8.2.2 using TCG. Toolchain: QNX SDP 8.0, qcc with GCC 12.2.0, mkifs, and dumpifs. The checker itself needs no SDK; the optional fresh-boot harness requires a separately licensed SDK. No physical-hardware or boot-latency claim is made.
 
-## Remaining submission fields
+## Submission links
 
 - Public repository URL: https://github.com/Loopy-Na/qnx-bootcheck
 - Public YouTube demonstration URL: https://youtu.be/XjCKR7nLMBs (59.6 seconds; public)
 - Codelab/tutorial URL: https://github.com/Loopy-Na/qnx-bootcheck/blob/main/TUTORIAL.md
-- Devpost project preview: https://devpost.com/software/qnx-bootcheck
-- Entrant profile and registration: hackathon registration complete. Overview, project details, media, category, reproduction instructions, tutorial, AI disclosure, and required eligibility/survey fields have been saved. Final submission is pending.
-- AI-assisted submission eligibility: no explicit AI-use clause was located; disclose assistance and obtain organizer clarification if required.
+- Devpost project: https://devpost.com/software/qnx-bootcheck
+- Entrant profile and registration: complete. Overview, project details, media, category, reproduction instructions, tutorial, AI disclosure, and required eligibility/survey fields were saved before submission.
+- AI assistance: OpenAI Codex assistance was disclosed in the required submission field, project story, repository, and video description.
 
-Do not describe this draft as an accepted entry or a prize payment.
+Submission receipt is confirmed; eligibility review and judging remain with the organizers.

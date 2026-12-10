@@ -11,4 +11,4 @@ The video captions are in English. No music, external stock footage, or third-pa
 
 Public YouTube demonstration: https://youtu.be/XjCKR7nLMBs
 
-Published on December 10, 2026. YouTube processing and checks completed without reported issues. The Devpost submission is still pending.
+Published on December 10, 2026. YouTube processing and checks completed without reported issues. The project was submitted to the QNX Global Hackathon on the same date: https://devpost.com/software/qnx-bootcheck
