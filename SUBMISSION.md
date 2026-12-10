@@ -1,6 +1,6 @@
 # Draft submission: QNX BootCheck
 
-**Status:** Source and demonstration are public. Devpost registration and submission are in progress; no submitted entry or award is claimed.
+**Status:** Source and demonstration are public. Devpost hackathon registration is complete. Project submission is pending; no submitted entry or award is claimed.
 
 **Category:** Developer Tooling & Host Tools
 
@@ -49,7 +49,7 @@ Hosts tested: macOS/Python 3.14.7 and Ubuntu 24.04/Python 3.12.3. Target: QNX OS
 - Public repository URL: https://github.com/Loopy-Na/qnx-bootcheck
 - Public YouTube demonstration URL: https://youtu.be/XjCKR7nLMBs (59.6 seconds; public)
 - Codelab/tutorial URL: https://github.com/Loopy-Na/qnx-bootcheck/blob/main/TUTORIAL.md
-- Entrant profile and registration: authenticated Devpost session established; registration in progress.
+- Entrant profile and registration: authenticated Devpost session established; hackathon registration complete. Project creation is awaiting a CAPTCHA.
 - AI-assisted submission eligibility: no explicit AI-use clause was located; disclose assistance and obtain organizer clarification if required.
 
 Do not describe this draft as an accepted entry or a prize payment.
