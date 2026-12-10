@@ -1,0 +1,16 @@
+# 자체 작성한 QNX 8.0 검사 예제. 실제 QNX 실행 결과가 아닙니다.
+[virtual=x86_64,bios] .bootstrap = {
+    startup-x86
+    PATH=/proc/boot procnto-smp-instr
+}
+[+script] .script = {
+    devc-con -n9 &
+    reopen /dev/con1 4
+    display_msg "준비 완료"
+    [+session] esh &
+}
+libc.so
+libgcc_s.so.1
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+devc-con
+esh
