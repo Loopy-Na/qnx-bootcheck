@@ -4,6 +4,8 @@ A small host-side preflight checker for QNX 8.0 bootable-image buildfiles.
 
 It finds several configuration mistakes before an engineer builds and boots an image: an old kernel name, unsupported shell operators, unresolved executable declarations, cyclic links, and a runtime linker that becomes available too late. Each finding points to a source line. An execution timeline explains which commands are built into the boot interpreter and which resolve to declared image files.
 
+**Validated with actual QNX 8.0 guests in QEMU.** The normal integration image runs an independently compiled C probe and reports QNX 8.0.0. A second image reproduces the predicted runtime-linker failure (error 83), then runs the same probe successfully after creating the missing link. See the [captured evidence](evidence/README.md) and [reproduction tutorial](TUTORIAL.md).
+
 This is a static preflight tool, not a replacement for `mkifs`, binary dependency inspection, or a target boot test. A clean report does **not** establish that an image will boot.
 
 ## Run
@@ -31,9 +33,9 @@ The report sums configured foreground `waitfor`/`reopen` limits. This is **not**
 
 ## Scope and limitations
 
-- The fixtures are original, synthetic buildfile examples. They have not been built or booted on QNX.
-- This version was tested on a macOS host with Python 3.14.7. Other host platforms are not yet verified.
-- No QNX SDK or BSP is bundled. No `mkifs`, QEMU, or hardware boot was executed.
+- The original `examples/` fixtures remain synthetic. The separate `integration/` fixtures were built with QNX SDP 8.0 and booted in QEMU.
+- The checker was tested on macOS with Python 3.14.7 and Ubuntu 24.04 with Python 3.12.3. Windows is not yet verified.
+- No QNX SDK, licensed runtime binaries, license keys, or boot images are bundled. Physical hardware was not tested.
 - The parser supports a documented subset, not the entire `mkifs` grammar. It uses shell-style tokenization for basic quoting without executing any input.
 - Includes, external script bodies, variable destinations, and single-line inline blocks are not expanded. Recognized unsupported constructs produce an incomplete-analysis status.
 - Host directories and wildcard contents are not enumerated. File declarations are not proof that binaries exist, have the right architecture or permissions, or contain the necessary shared-library dependencies.
@@ -45,7 +47,16 @@ The report sums configured foreground `waitfor`/`reopen` limits. This is **not**
 
 ## Validation
 
-25 tests cover the healthy and defective fixtures, temporal linker availability, directory links, duplicate attribute scopes, process-local environment settings, multiple script blocks, external commands, invalid timeouts, malformed input, and CLI exit codes. One test exercises 1,000 deterministic malformed inputs. These are software checks, not evidence of a successful QNX boot.
+28 tests cover the original fixtures, temporal linker availability, directory links, attribute scopes, process-local environment settings, multiple script blocks, external commands, invalid timeouts, malformed input, CLI exit codes, and verification of the captured guest output. One test exercises 1,000 deterministic malformed inputs. Replaying these tests checks the stored evidence; it does not launch a new QNX guest.
+
+For a fresh QNX integration run on a Linux host with a licensed QNX SDP 8.0 installation, QEMU, GNU `timeout`, and Python 3:
+
+```sh
+source /path/to/qnx800/qnxsdp-env.sh
+bash integration/verify.sh
+```
+
+This compiles the probe, builds both images with `mkifs`, boots both using QEMU software emulation, and verifies the observed order of success, failure, and recovery. Generated images stay under ignored `build/`. See [TUTORIAL.md](TUTORIAL.md) for the expected output and why the defect matters.
 
 ## References
 

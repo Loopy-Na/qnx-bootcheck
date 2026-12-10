@@ -1,0 +1,17 @@
+# 실행 파일보다 동적 링커 연결을 늦게 만드는 결함을 의도적으로 넣었습니다.
+[virtual=x86_64,multiboot] .bootstrap = {
+    startup-x86 -D8250
+    PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr
+}
+[+script] .script = {
+    display_msg "BOOTCHECK_BEFORE_LINKER"
+    bootcheck-probe
+    procmgr_symlink /proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
+    display_msg "BOOTCHECK_AFTER_LINKER"
+    bootcheck-probe
+    display_msg "BOOTCHECK_INIT_DONE"
+}
+libc.so
+libgcc_s.so.1
+ldqnx-64.so.2
+[search=.] /proc/boot/bootcheck-probe=bootcheck-probe

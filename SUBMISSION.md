@@ -16,11 +16,13 @@ BootCheck reads a QNX 8.0 bootable-image buildfile without executing it. It emit
 
 ## How it was built
 
-A dependency-free Python parser and analyzer, developed with OpenAI Codex assistance using public QNX documentation. The repository includes two original synthetic buildfiles and 25 automated tests, including 1,000 malformed-input cases. The runnable artifact is a host-side command-line tool; it does not run inside QNX.
+A dependency-free Python parser and analyzer, developed with OpenAI Codex assistance using public QNX documentation. It includes 28 automated checks, including 1,000 malformed-input cases. The core artifact runs on the host. A separate integration harness cross-compiles our C probe with QNX qcc, builds two QNX images with mkifs, boots them in QEMU, and checks the observed guest output.
 
 ## Demonstrated result
 
-The defective fixture exposes six distinct diagnostic categories: an obsolete kernel name, unresolved executable declaration, missing runtime-linker path, foreground-shell risk, unsupported shell operators, and cyclic symlinks. The healthy fixture produces no findings from the implemented subset. Neither result is a claim of real target-boot success.
+Actual QNX 8.0 guest runs reproduced a specific predicted failure. The normal image ran our probe and reported `system=QNX release=8.0.0 machine=x86pc`. The defective image first failed to start that same executable with error 83, then succeeded after creating the runtime-linker alias. BootCheck identifies the first launch with L101 before mkifs or QEMU is invoked. The repository contains original buildfiles, probe source, captured serial logs, image-content reports, and a runnable verification script. The tutorial explains why a successful kernel boot alone would miss this application-start failure.
+
+Separate synthetic fixtures demonstrate additional diagnostics: an obsolete kernel name, unresolved executable declaration, foreground-shell risk, unsupported shell operators, and cyclic symlinks. Those broader examples are not claimed as additional boot-verified scenarios.
 
 ## Challenges and limitations
 
@@ -28,22 +30,25 @@ The important distinction is between an error and missing evidence. A command ca
 
 ## What is next
 
-Validate the parser against licensed QNX `mkifs` output and representative BSP buildfiles, then add ELF dependency checks and more complete image-layout semantics. These features are not implemented or claimed in this version.
+Expand the boot-verified cases to representative BSP buildfiles, then add ELF dependency checks and more complete image-layout semantics. These additional features are not implemented or claimed in this version.
 
 ## Judge reproduction
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 bootcheck.py examples/broken.bld --lang en
-python3 bootcheck.py examples/working.bld --lang en
+python3 bootcheck.py integration/late-linker.bld --strict --lang en
+python3 bootcheck.py integration/normal.bld --strict --lang en
+# With your own activated QNX SDP 8.0 environment on Linux:
+bash integration/verify.sh
 ```
 
-Host tested: macOS, Python 3.14.7. Target format: QNX SDP 8.0 `mkifs` bootable-image buildfile. No cross-compiler is used because the deliverable is a host analysis tool.
+Hosts tested: macOS/Python 3.14.7 and Ubuntu 24.04/Python 3.12.3. Target: QNX OS 8.0.0 x86_64 in QEMU 8.2.2 using TCG. Toolchain: QNX SDP 8.0, qcc with GCC 12.2.0, mkifs, and dumpifs. The checker itself needs no SDK; the optional fresh-boot harness requires a separately licensed SDK. No physical-hardware or boot-latency claim is made.
 
 ## Remaining submission fields
 
 - Public repository URL: https://github.com/Loopy-Na/qnx-bootcheck
-- Public YouTube demonstration URL: pending recording and upload.
+- Public YouTube demonstration URL: local 59.6-second actual-command recording prepared; public upload pending.
+- Codelab/tutorial URL: https://github.com/Loopy-Na/qnx-bootcheck/blob/main/TUTORIAL.md
 - Entrant profile and registration: pending authenticated Devpost session.
 - AI-assisted submission eligibility: no explicit AI-use clause was located; disclose assistance and obtain organizer clarification if required.
 

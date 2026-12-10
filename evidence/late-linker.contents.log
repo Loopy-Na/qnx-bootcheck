@@ -1,0 +1,23 @@
+  Offset     Size    Entry Name
+  400000      200        0 *.boot
+  400200      100     ---- Startup-header flags1=0x21 flags2=0 paddr_bias=0
+  400300    30048   402058 startup.*
+  430348       5c     ---- Image-header mountpoint=/
+  4303a4      26c     ---- Image-directory
+    ----     ----     ---- Root-dirent
+  431000    f0000     ---- proc/boot/procnto-smp-instr
+    ----     ----     ---- proc
+    ----     ----     ---- proc/boot
+  430610       e8     ---- proc/boot/.script
+  627000     2000     ---- proc/boot/bootcheck-probe
+    ----        d     ---- proc/boot/ldqnx-64.so -> ldqnx-64.so.2
+  5ec000    3b000     ---- proc/boot/ldqnx-64.so.2
+    ----        9     ---- proc/boot/libc.so -> libc.so.6
+  521000    ad000     ---- proc/boot/libc.so.6
+    ----        d     ---- proc/boot/libgcc_s.so -> libgcc_s.so.1
+  5ce000    1e000     ---- proc/boot/libgcc_s.so.1
+  629000       44     ---- Image-trailer
+Image SHA512=4e8ed84994f7463cea843f10887fe767359346ff0689e54d9d1958d2951498019b05ced0d4568f0fc26a724248a947c6ca884bea011e564906ea4d848bdca17d
+Image cksum=0xc8852840
+Startup SHA512=5b29aa1245be332e80dd77163702505ff258da3141a70a76b456e09ec1e6db3a18a2652e9120af3082e7d788569932369f2bd87c6059a465f70f688dc649990c
+Startup cksum=0xcfa4a0a7

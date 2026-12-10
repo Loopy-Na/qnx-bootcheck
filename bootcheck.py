@@ -345,7 +345,7 @@ def audit(source, filename="<memory>"):
     return {
         "tool": "QNX BootCheck", "version": VERSION, "file": filename,
         "coverage": "정적 검사 범위 내 해석 완료" if coverage_complete else "일부 구문 미확인",
-        "limitations": "파일 목록은 선언만 확인합니다. 바이너리·호스트 디렉터리·외부 파일시스템·실제 부팅은 검사하지 않습니다.",
+        "limitations": "이 명령은 정적 분석만 수행합니다. 바이너리 확인·mkifs 빌드·실제 부팅은 별도로 검증하세요.",
         "findings": [asdict(f) | {"message_en": MESSAGES_EN[f.code]} for f in findings],
         "wait_budget_seconds": round(sum(w["seconds"] for w in waits if not w["background"]), 1),
         "wait_budget_note": "전경 waitfor/reopen의 설정상 제한 합계입니다. 실제 부팅 시간이나 그 상한이 아닙니다.",
@@ -365,7 +365,7 @@ def text_report(result, lang="ko"):
         lines += ["", f"Foreground configured wait limits: {result['wait_budget_seconds']:g}s",
                   "Sum of waitfor/reopen limits, NOT measured boot time or a boot-time upper bound.", "", "Execution order:"]
         lines += [f"  L{s['line']} {s['command']} -> {s['resolution'] or ('builtin' if s['kind'] == '내부 명령' else 'unresolved external')}" for s in result["timeline"]]
-        lines += ["", "Declarations only: no binaries, host directories, external filesystems, or actual boot tested."]
+        lines += ["", "Static analysis only. Verify binaries, build with mkifs, and boot the target separately."]
         return "\n".join(lines)
     lines = [f"QNX BootCheck {VERSION} · {result['file']}", result["coverage"], ""]
     for f in result["findings"]:

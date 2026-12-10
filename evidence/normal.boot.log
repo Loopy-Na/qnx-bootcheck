@@ -1,0 +1,9 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+BOOTCHECK_KERNEL_REACHED
+BOOTCHECK_PROBE system=QNX release=8.0.0 machine=x86pc
+BOOTCHECK_INIT_DONE
+qemu-system-x86_64: terminating on signal 15 from pid 4189 (timeout)

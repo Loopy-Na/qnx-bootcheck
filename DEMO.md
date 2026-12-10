@@ -1,25 +1,12 @@
-# 2-minute demonstration script
+# Demonstration recording
 
-Use actual terminal footage. Do not describe synthetic fixtures as a real boot, simulated elapsed times as measurements, or a draft as a winning entry.
+A 59.6-second recording was generated from actual command output. Pacing is edited for readability; it is not a boot-latency measurement. No simulated success output is inserted.
 
-**0:00–0:15**
-“QNX BootCheck is a host-side preflight tool for QNX 8.0 buildfiles. It checks a bounded subset of the configuration before you build an image.”
+1. Run `python3 bootcheck.py integration/late-linker.bld --strict --lang en`. Show L101 on the first probe launch and the execution-order timeline.
+2. Run `bash integration/verify.sh` in the activated QNX SDP 8.0 environment. It compiles the probe, builds both images, and streams actual QNX guest output. The normal guest succeeds; the defect guest reports error 83 and then recovers after the linker alias is created. The script verifies the output before reporting success.
+3. Run `python3 bootcheck.py integration/normal.bld --strict --lang en`. Show the repaired configuration's report.
+4. Run `python3 -m unittest discover -s tests -v`. Show 28 passing checks, including captured-evidence verification and rejection of missing or reordered output.
 
-**0:15–0:45**
-Run `python3 bootcheck.py examples/broken.bld --lang en`.
-“This original defective fixture uses an old kernel name, references a console driver it does not declare, and has not made the runtime linker available. It also creates a link cycle and uses a pipe in the boot script. Each diagnostic points to the relevant line.”
+The video captions are in English. No music, external stock footage, or third-party logos are included. QNX startup notices remain visible. The VM termination messages result from deliberately stopping each idle test VM after 20 seconds.
 
-**0:45–1:05**
-Show the execution-order section.
-“Internal boot commands are different from external executables. The analyzer follows symlinks in order. Creating a linker alias after an executable starts does not fix that earlier dependency.”
-
-**1:05–1:20**
-Run `python3 bootcheck.py examples/working.bld --lang en`.
-“The repaired synthetic configuration produces no findings from the supported checks. That does not prove that a target will boot.”
-
-**1:20–1:40**
-Run `python3 -m unittest discover -s tests -v`.
-“25 tests cover path scoping, link order, malformed input, and exit status. One test checks 1,000 deterministic malformed inputs.”
-
-**1:40–2:00**
-“The checker does not execute inputs, need an SDK, or call a network service. It has not been verified with mkifs or real QNX hardware. It complements those checks. All source and limitations are documented, and development used Codex assistance.”
+Public YouTube upload and the Devpost submission are still pending.

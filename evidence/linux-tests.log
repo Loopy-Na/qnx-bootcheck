@@ -1,0 +1,33 @@
+test_alias_directory_resolves (test_bootcheck.BootCheckTests.test_alias_directory_resolves) ... ok
+test_command_substitution_inside_explicit_shell_is_not_executed (test_bootcheck.BootCheckTests.test_command_substitution_inside_explicit_shell_is_not_executed) ... ok
+test_defaults_for_reopen (test_bootcheck.BootCheckTests.test_defaults_for_reopen) ... ok
+test_defective_image_detects_distinct_faults (test_bootcheck.BootCheckTests.test_defective_image_detects_distinct_faults) ... ok
+test_deterministic_malformed_inputs_do_not_crash (test_bootcheck.BootCheckTests.test_deterministic_malformed_inputs_do_not_crash) ... ok
+test_english_report_has_translated_findings (test_bootcheck.BootCheckTests.test_english_report_has_translated_findings) ... ok
+test_external_scripts_and_includes_are_unknown (test_bootcheck.BootCheckTests.test_external_scripts_and_includes_are_unknown) ... ok
+test_external_waitfor_is_not_internal (test_bootcheck.BootCheckTests.test_external_waitfor_is_not_internal) ... ok
+test_inline_data_is_not_interpreted (test_bootcheck.BootCheckTests.test_inline_data_is_not_interpreted) ... ok
+test_input_error_and_unresolved_input_exit_two (test_bootcheck.BootCheckTests.test_input_error_and_unresolved_input_exit_two) ... ok
+test_invalid_timeouts (test_bootcheck.BootCheckTests.test_invalid_timeouts) ... ok
+test_large_timeout_is_unknown_not_a_crash (test_bootcheck.BootCheckTests.test_large_timeout_is_unknown_not_a_crash) ... ok
+test_link_cycles_and_relative_target (test_bootcheck.BootCheckTests.test_link_cycles_and_relative_target) ... ok
+test_linker_symlink_must_exist_before_first_executable (test_bootcheck.BootCheckTests.test_linker_symlink_must_exist_before_first_executable) ... ok
+test_local_attributes_do_not_leak (test_bootcheck.BootCheckTests.test_local_attributes_do_not_leak) ... ok
+test_main_exit_codes_and_json (test_bootcheck.BootCheckTests.test_main_exit_codes_and_json) ... ok
+test_missing_waitfor_path (test_bootcheck.BootCheckTests.test_missing_waitfor_path) ... ok
+test_multiple_script_files_preserve_execution_order (test_bootcheck.BootCheckTests.test_multiple_script_files_preserve_execution_order) ... ok
+test_parse_failure_is_not_clean (test_bootcheck.BootCheckTests.test_parse_failure_is_not_clean) ... ok
+test_process_local_path_does_not_leak_to_next_command (test_bootcheck.BootCheckTests.test_process_local_path_does_not_leak_to_next_command) ... ok
+test_quoted_operators_comments_and_brackets_are_data (test_bootcheck.BootCheckTests.test_quoted_operators_comments_and_brackets_are_data) ... ok
+test_standalone_attributes_persist (test_bootcheck.BootCheckTests.test_standalone_attributes_persist) ... ok
+test_variable_paths_are_unknown (test_bootcheck.BootCheckTests.test_variable_paths_are_unknown) ... ok
+test_working_image_has_no_findings (test_bootcheck.BootCheckTests.test_working_image_has_no_findings) ... ok
+test_wrong_path_does_not_match_by_basename (test_bootcheck.BootCheckTests.test_wrong_path_does_not_match_by_basename) ... ok
+test_missing_or_reordered_runtime_evidence_fails (test_qnx_validation.QnxValidationTests.test_missing_or_reordered_runtime_evidence_fails) ... ok
+test_other_os_is_not_accepted_as_a_qnx_boot (test_qnx_validation.QnxValidationTests.test_other_os_is_not_accepted_as_a_qnx_boot) ... ok
+test_recorded_qnx_output_matches_static_diagnostics (test_qnx_validation.QnxValidationTests.test_recorded_qnx_output_matches_static_diagnostics) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.068s
+
+OK
