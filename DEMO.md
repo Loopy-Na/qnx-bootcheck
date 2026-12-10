@@ -9,4 +9,6 @@ A 59.6-second recording was generated from actual command output. Pacing is edit
 
 The video captions are in English. No music, external stock footage, or third-party logos are included. QNX startup notices remain visible. The VM termination messages result from deliberately stopping each idle test VM after 20 seconds.
 
-Public YouTube upload and the Devpost submission are still pending.
+Public YouTube demonstration: https://youtu.be/XjCKR7nLMBs
+
+Published on December 10, 2026. YouTube processing and checks completed without reported issues. The Devpost submission is still pending.

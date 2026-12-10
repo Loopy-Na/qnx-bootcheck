@@ -6,6 +6,8 @@ It finds several configuration mistakes before an engineer builds and boots an i
 
 **Validated with actual QNX 8.0 guests in QEMU.** The normal integration image runs an independently compiled C probe and reports QNX 8.0.0. A second image reproduces the predicted runtime-linker failure (error 83), then runs the same probe successfully after creating the missing link. See the [captured evidence](evidence/README.md) and [reproduction tutorial](TUTORIAL.md).
 
+[Watch the one-minute demonstration](https://youtu.be/XjCKR7nLMBs): actual checker output, QNX guest runs, and 28 passing checks.
+
 This is a static preflight tool, not a replacement for `mkifs`, binary dependency inspection, or a target boot test. A clean report does **not** establish that an image will boot.
 
 ## Run
